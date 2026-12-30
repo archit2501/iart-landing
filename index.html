@@ -1,24 +1,26 @@
 <!DOCTYPE html>
-<html lang="en-IN" data-work="phd">
+<html lang="en-IN" data-work="phd" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thesis, research paper and website help | Institute for Applied Research and Training</title>
 <meta name="description" content="Guidance for Master's and PhD theses, review papers and research papers, from choosing a topic to the bound copy. We also build websites. Send us your topic to get started.">
-<meta name="theme-color" content="#6E1423">
+<meta name="theme-color" content="#7D1428">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Institute for Applied Research and Training">
 <meta property="og:description" content="Guidance for Master's and PhD theses, review papers and research papers. We also build websites.">
 <!-- When iartresearch.com points here, change the archit2501.github.io addresses below to it. -->
 <link rel="canonical" href="https://archit2501.github.io/iart-landing/">
 <meta property="og:url" content="https://archit2501.github.io/iart-landing/">
-<meta property="og:image" content="https://archit2501.github.io/iart-landing/assets/share.png">
+<meta property="og:image" content="https://archit2501.github.io/iart-landing/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="preload" href="assets/fonts/tiro-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rozha-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function (h) { h.replace("no-js", "js"); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) h.add("motion", "opens"); })(document.documentElement.classList)</script>
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -27,7 +29,7 @@
   "name": "Institute for Applied Research and Training",
   "alternateName": "IART",
   "url": "https://iartresearch.com/",
-  "image": "https://archit2501.github.io/iart-landing/assets/share.png",
+  "image": "https://archit2501.github.io/iart-landing/assets/share.jpg",
   "telephone": "+919958980818",
   "email": "research.iart@gmail.com",
   "address": {
@@ -48,232 +50,233 @@
 <body>
 <a class="skip" href="#enquiry">Skip to the enquiry form</a>
 
-<div class="cover">
-  <header class="masthead wrap">
-    <a class="brand" href="#top" id="top">
-      <img src="assets/seal.webp" width="56" height="56" alt="">
-      <span>Institute for Applied Research and Training</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#services">What we help with</a>
-      <a href="#process">How it works</a>
-      <a href="#questions">Questions</a>
-    </nav>
-  </header>
+<div class="set" aria-hidden="true"></div>
+<canvas id="volume" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
 
-  <main class="hero wrap">
+<header class="bar" id="bar">
+  <a class="brand" href="#top">
+    <span class="seal" aria-hidden="true"></span>
+    <span>Institute for Applied Research and Training</span>
+  </a>
+  <nav aria-label="Main" id="menu">
+    <a href="#services">What we help with</a>
+    <a href="#process">How it works</a>
+    <a href="#questions">Questions</a>
+    <a class="button button-foil menu-cta" href="#enquiry">Start an enquiry</a>
+  </nav>
+  <a class="button button-foil bar-cta" href="#enquiry">Start an enquiry</a>
+  <button type="button" class="menu-button" aria-expanded="false" aria-controls="menu"><span>Menu</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
     <div class="hero-text">
       <h1 id="headline">We help you get from a topic to a bound thesis.</h1>
-      <p>Guidance for Master’s and PhD theses, review papers and research papers. We build websites too.</p>
-      <p>Fill in the title page with what you have so far. A&nbsp;rough topic is enough.</p>
-      <div class="direct" id="direct" hidden>
-        <p>Rather talk first? The first consultation is free.</p>
-        <ul class="contacts"></ul>
-      </div>
+      <p class="hero-sub">Guidance for Master’s and PhD theses, review papers and research papers. We build websites too.</p>
     </div>
-
-    <form class="title-page" id="enquiry" novalidate aria-label="Enquiry form">
-      <fieldset class="work">
-        <legend>I need help with a</legend>
-        <div class="work-options">
-          <label><input type="radio" name="work" value="phd" checked><span>PhD thesis</span></label>
-          <label><input type="radio" name="work" value="masters"><span>Master’s thesis</span></label>
-          <label><input type="radio" name="work" value="research"><span>Research paper</span></label>
-          <label><input type="radio" name="work" value="review"><span>Review paper</span></label>
-          <label><input type="radio" name="work" value="website"><span>Website</span></label>
-        </div>
+    <div class="stand" aria-hidden="true"><img class="poster" src="assets/volume/closed-phd.webp" width="900" height="1080" alt="" loading="lazy"></div>
+    <form class="starter" id="starter">
+      <fieldset class="cloths">
+        <legend class="unseen">I need help with a</legend>
+          <label data-cloth="phd"><input type="radio" name="start" value="phd" checked><span>PhD thesis</span></label>
+          <label data-cloth="masters"><input type="radio" name="start" value="masters"><span>Master’s thesis</span></label>
+          <label data-cloth="research"><input type="radio" name="start" value="research"><span>Research paper</span></label>
+          <label data-cloth="review"><input type="radio" name="start" value="review"><span>Review paper</span></label>
+          <label data-cloth="website"><input type="radio" name="start" value="website"><span>Website</span></label>
       </fieldset>
-
-      <div class="field field-topic">
-        <label for="topic" id="topic-label">Topic or working title</label>
-        <textarea id="topic" name="topic" rows="2" maxlength="300" required placeholder="e.g. Soil moisture forecasting for small farms" aria-describedby="topic-error"></textarea>
-        <p class="error" id="topic-error" hidden>Add your topic, even a rough one.</p>
+      <label for="start-topic" id="start-label">Type your topic and it goes on the cover</label>
+      <div class="starter-row">
+        <input id="start-topic" name="topic" type="text" maxlength="120" autocomplete="off" placeholder="e.g. Sleep and semester marks">
+        <button type="submit" class="button button-foil">Start an enquiry</button>
       </div>
-
-      <img class="page-seal" src="assets/seal.webp" width="132" height="132" alt="Seal of the Institute for Applied Research and Training: a tree of life with the motto Yogah karmasu kaushalam">
-
-      <div class="field-pair">
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
-          <p class="error" id="name-error" hidden>Add your name so we know who is writing.</p>
-        </div>
-        <div class="field">
-          <label for="org" id="org-label">University (optional)</label>
-          <input id="org" name="org" type="text" autocomplete="organization" maxlength="150">
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="need">What you need, and by when (optional)</label>
-        <textarea id="need" name="need" rows="1" maxlength="1000" placeholder="e.g. Chapter 4 statistics, by March"></textarea>
-      </div>
-
-      <div class="send">
-        <button type="submit" class="button" data-channel="whatsapp">Send on WhatsApp</button>
-        <button type="submit" class="button button-quiet" data-channel="email">Send by email</button>
-      </div>
-      <p class="hint">This opens WhatsApp or your email app with the message written for you. Nothing reaches us until you press send there.</p>
-      <div class="result" id="result" role="status"></div>
-      <noscript><p class="error">This form needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
     </form>
-  </main>
-</div>
+  </section>
 
-<section class="shelf" id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <h2 id="services-title">What we help with</h2>
-    <p class="lede">Open a volume to see what is inside.</p>
-
-    <div class="stack">
-      <details class="volume" data-cloth="phd" open>
-        <summary><span class="volume-name">PhD thesis</span><span class="volume-range">Synopsis to viva</span></summary>
-        <div class="leaf">
-          <p>A PhD runs for years and stalls in different places. Come to us for one chapter or for the whole route.</p>
-          <ul>
-            <li>Narrowing a broad area to a research gap you can defend</li>
-            <li>Synopsis and research proposal</li>
-            <li>Literature review and referencing</li>
-            <li>Methodology, MATLAB simulation and statistical analysis</li>
-            <li>Chapter editing and university formatting</li>
-            <li>Preparing for the pre-submission seminar and viva</li>
-          </ul>
-          <a class="button" href="#enquiry" data-pick="phd">Ask about a PhD thesis</a>
-        </div>
-      </details>
-
-      <details class="volume" data-cloth="masters">
-        <summary><span class="volume-name">Master’s thesis</span><span class="volume-range">Topic to submission</span></summary>
-        <div class="leaf">
-          <p>You have a semester or two, and often other coursework. We help you keep the project small enough to finish well.</p>
-          <ul>
-            <li>Choosing a topic that fits your time and data</li>
-            <li>Planning the chapters and the schedule</li>
-            <li>Setting up experiments, surveys or simulations</li>
-            <li>Analysing results in SPSS, R, Excel or GraphPad</li>
-            <li>Editing, formatting and presentation slides</li>
-          </ul>
-          <a class="button" href="#enquiry" data-pick="masters">Ask about a Master’s thesis</a>
-        </div>
-      </details>
-
-      <details class="volume" data-cloth="research">
-        <summary><span class="volume-name">Research paper</span><span class="volume-range">Results to journal</span></summary>
-        <div class="leaf">
-          <p>You have results. We help you turn them into a paper an editor will want to send for review.</p>
-          <ul>
-            <li>Structuring the argument around your main finding</li>
-            <li>Checking the analysis, tables and figures</li>
-            <li>Finding a suitable journal and avoiding predatory ones</li>
-            <li>Formatting to the journal’s template</li>
-            <li>Replying to reviewer comments</li>
-          </ul>
-          <a class="button" href="#enquiry" data-pick="research">Ask about a research paper</a>
-        </div>
-      </details>
-
-      <details class="volume" data-cloth="review">
-        <summary><span class="volume-name">Review paper</span><span class="volume-range">Search to synthesis</span></summary>
-        <div class="leaf">
-          <p>A good review says something new about work that already exists. That starts with a search other people can repeat.</p>
-          <ul>
-            <li>Framing the review question and its limits</li>
-            <li>Search strings, databases and screening records</li>
-            <li>Comparison tables and themes across studies</li>
-            <li>Writing up gaps and future directions</li>
-          </ul>
-          <a class="button" href="#enquiry" data-pick="review">Ask about a review paper</a>
-        </div>
-      </details>
-
-      <details class="volume" data-cloth="website">
-        <summary><span class="volume-name">Website</span><span class="volume-range">Plan to launch</span></summary>
-        <div class="leaf">
-          <p>For researchers, departments and conferences, and for businesses with no link to research at all. This page is one of ours: quick on a phone, with no trackers.</p>
-          <ul>
-            <li>Personal and academic portfolio sites</li>
-            <li>Lab, department and conference sites</li>
-            <li>Business and landing pages</li>
-            <li>Domain, hosting and launch</li>
-          </ul>
-          <a class="button" href="#enquiry" data-pick="website">Ask about a website</a>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section class="sample" aria-labelledby="sample-title">
-  <div class="wrap">
-    <h2 id="sample-title">What our comments look like</h2>
-    <p class="sample-intro">One paragraph from a draft results chapter, and what we would write in the margin.</p>
-    <figure>
-      <div class="sample-page">
-        <div class="draft">
-          <h3>4.2 Sleep and semester marks</h3>
-          <p>The survey was completed by 212 hostel students. Sleep duration and semester marks were <mark>significantly correlated (r&nbsp;=&nbsp;0.31)</mark><sup>1</sup>, which <mark>proves that sleeping longer improves marks</mark><sup>2</sup>. <mark>Many studies have reported similar findings [14]</mark><sup>3</sup>. Therefore <mark>the null hypothesis is accepted</mark><sup>4</sup>.</p>
-        </div>
-        <ol class="margin-notes">
-          <li>Give the p value or confidence interval next to r. An examiner cannot judge “significant” without it.</li>
-          <li>A one-time survey shows that the two move together, not that one causes the other. Write “is associated with”, and expect this question in the viva.</li>
-          <li>You say many studies and cite one. Name the two or three closest to yours and compare the numbers.</li>
-          <li>Fix this first. If the correlation is significant, you reject the null hypothesis. Check it against the wording in Chapter 1.</li>
+  <section class="story" aria-labelledby="story-title">
+    <div class="story-stage">
+      <div class="story-text">
+        <h2 id="story-title">Come with one chapter or the whole route.</h2>
+        <ol class="captions">
+          <li><h3>It opens with your signature</h3><p>The question, the data and the conclusions stay yours. We guide, check, teach and edit.</p></li>
+          <li><h3>A broad area becomes one question</h3><p>We help you narrow it to a gap you can defend in the viva.</p></li>
+          <li><h3>Past work shapes the method</h3><p>Searches others can repeat, studies compared side by side, and a method that fits the question.</p></li>
+          <li><h3>The results say only what they show</h3><p>Statistics, figures and tables, checked before an examiner checks them.</p></li>
         </ol>
+        <p class="small-print">The pages are our own example, not a student’s thesis.</p>
       </div>
-      <figcaption>We wrote this example for the page. It is not from a student’s thesis.</figcaption>
-    </figure>
-    <a class="button button-foil" href="#enquiry">Ask for comments on your draft</a>
-  </div>
-</section>
-
-<!-- These three blocks are filled from config.js and stay hidden while their lists are empty. -->
-<section class="proof wrap" id="reviews" aria-labelledby="reviews-title" hidden>
-  <h2 id="reviews-title">What students say</h2>
-  <ul></ul>
-</section>
-<section class="proof wrap" id="people" aria-labelledby="people-title" hidden>
-  <h2 id="people-title">Who you will work with</h2>
-  <ul></ul>
-</section>
-<section class="proof wrap" id="work" aria-labelledby="work-title" hidden>
-  <h2 id="work-title">Work you can check</h2>
-  <ul></ul>
-</section>
-
-<section class="contents wrap" id="process" aria-labelledby="process-title">
-  <h2 id="process-title">How it works</h2>
-  <ol>
-    <li>
-      <h3><span>Send your topic and where you are</span><i aria-hidden="true"></i><b>You</b></h3>
-      <p>The form above is enough. Attach drafts or your guide’s comments in the chat if you have them.</p>
-    </li>
-    <li>
-      <h3><span>Get a plan and a price</span><i aria-hidden="true"></i><b>Us</b></h3>
-      <p>The first consultation is free. We tell you what we would do, how long it should take and what it costs. If we are not right for your subject, we say so.</p>
-    </li>
-    <li>
-      <h3><span>Work through it in parts</span><i aria-hidden="true"></i><b>Together</b></h3>
-      <p>One chapter or section at a time, so you can question it, change it and show it to your guide.</p>
-    </li>
-    <li>
-      <h3><span>Revise after comments</span><i aria-hidden="true"></i><b>Together</b></h3>
-      <p>Guides and reviewers will ask for changes. We go through each comment with you.</p>
-    </li>
-  </ol>
-</section>
-
-<section class="declaration" aria-labelledby="declaration-title">
-  <div class="wrap">
-    <h2 id="declaration-title">You sign the declaration. We help you keep it true.</h2>
-    <div class="declaration-text">
-      <p>Every thesis opens with a signed statement that the work is the candidate’s own. So the question, the data and the conclusions stay yours, and you can answer for every page in the viva.</p>
-      <p>We guide, check, teach, edit and format. We do not write a thesis for you to submit as your own, and we do not make up data or references.</p>
+      <img class="poster poster-open" src="assets/volume/open-phd.webp" width="1200" height="900" alt="" loading="lazy">
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="questions wrap" id="questions" aria-labelledby="questions-title">
-  <h2 id="questions-title">Questions people ask first</h2>
+  <div class="inside" id="inside">
+    <section class="marking" id="marking" aria-labelledby="marking-title">
+      <div class="marking-stage">
+        <div class="wrap marking-grid">
+          <h2 id="marking-title">What our comments look like</h2>
+          <div class="versions" role="group" aria-label="Version shown">
+            <button type="button" data-version="draft" aria-pressed="true">First draft</button>
+            <button type="button" data-version="revised" aria-pressed="false">After revision</button>
+          </div>
+          <div class="page-text">
+            <div class="draft">
+              <h3>4.2 Sleep and semester marks</h3>
+              <p>The survey was completed by 212 hostel students. Sleep duration and semester marks were <mark data-note="1" data-pen="line">significantly correlated (r&nbsp;=&nbsp;0.31)</mark>, which <mark data-note="2" data-pen="ring">proves</mark> <mark data-note="2" data-pen="line">that sleeping longer improves marks</mark>. <mark data-note="3" data-pen="line">Many studies</mark> have reported similar findings <mark data-note="3" data-pen="ring">[14]</mark>. Therefore the null hypothesis is <mark data-note="4" data-pen="strike">accepted</mark>.</p>
+              <svg class="pen" aria-hidden="true"></svg>
+            </div>
+            <div class="revised">
+              <h3>4.2 Sleep and semester marks</h3>
+              <p>The survey was completed by 212 hostel students. Longer sleep was associated with higher semester marks (r&nbsp;=&nbsp;0.31, 95% CI 0.18 to 0.43, p&nbsp;&lt;&nbsp;0.001). A one-time survey cannot show that one causes the other. The null hypothesis of no association is therefore rejected.</p>
+            </div>
+          </div>
+          <ol class="notes">
+            <li>Give the confidence interval next to r. An examiner cannot judge “significant” without it.</li>
+            <li>A one-time survey shows the two move together, not that one causes the other. Expect this in the viva.</li>
+            <li>You say many studies and cite one. Name the closest few in Chapter 5 and compare the numbers there.</li>
+            <li>Fix this first. A significant result means you reject the null hypothesis. Check Chapter 1 too.</li>
+          </ol>
+          <p class="small-print">We wrote this example for the page. It is not from a student’s thesis.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title">What we help with</h2>
+        <p class="lede">Pull a volume off the shelf to see what is inside.</p>
+        <div class="row" id="row">
+      <div class="volume is-open" data-cloth="phd">
+        <h3><button type="button" class="spine" aria-expanded="true" aria-controls="leaf-phd"><span class="spine-name">PhD thesis</span></button></h3>
+        <div class="leaf" id="leaf-phd">
+          <div class="leaf-in">
+            <p>A PhD runs for years and stalls in different places. Come to us for one chapter or for the whole route.</p>
+            <ul>
+              <li>Narrowing a broad area to a research gap you can defend</li>
+              <li>Synopsis and research proposal</li>
+              <li>Literature review and referencing</li>
+              <li>Methodology, MATLAB simulation and statistical analysis</li>
+              <li>Chapter editing and university formatting</li>
+              <li>Preparing for the pre-submission seminar and viva</li>
+            </ul>
+            <a class="button" href="#enquiry" data-pick="phd">Ask about a PhD thesis</a>
+          </div>
+        </div>
+      </div>
+      <div class="volume" data-cloth="masters">
+        <h3><button type="button" class="spine" aria-expanded="false" aria-controls="leaf-masters"><span class="spine-name">Master’s thesis</span></button></h3>
+        <div class="leaf" id="leaf-masters">
+          <div class="leaf-in">
+            <p>You have a semester or two, and often other coursework. We help you keep the project small enough to finish well.</p>
+            <ul>
+              <li>Choosing a topic that fits your time and data</li>
+              <li>Planning the chapters and the schedule</li>
+              <li>Setting up experiments, surveys or simulations</li>
+              <li>Analysing results in SPSS, R, Excel or GraphPad</li>
+              <li>Editing, formatting and presentation slides</li>
+            </ul>
+            <a class="button" href="#enquiry" data-pick="masters">Ask about a Master’s thesis</a>
+          </div>
+        </div>
+      </div>
+      <div class="volume" data-cloth="research">
+        <h3><button type="button" class="spine" aria-expanded="false" aria-controls="leaf-research"><span class="spine-name">Research paper</span></button></h3>
+        <div class="leaf" id="leaf-research">
+          <div class="leaf-in">
+            <p>You have results. We help you turn them into a paper an editor will want to send for review.</p>
+            <ul>
+              <li>Structuring the argument around your main finding</li>
+              <li>Checking the analysis, tables and figures</li>
+              <li>Finding a suitable journal and avoiding predatory ones</li>
+              <li>Formatting to the journal’s template</li>
+              <li>Replying to reviewer comments</li>
+            </ul>
+            <a class="button" href="#enquiry" data-pick="research">Ask about a research paper</a>
+          </div>
+        </div>
+      </div>
+      <div class="volume" data-cloth="review">
+        <h3><button type="button" class="spine" aria-expanded="false" aria-controls="leaf-review"><span class="spine-name">Review paper</span></button></h3>
+        <div class="leaf" id="leaf-review">
+          <div class="leaf-in">
+            <p>A good review says something new about work that already exists. That starts with a search other people can repeat.</p>
+            <ul>
+              <li>Framing the review question and its limits</li>
+              <li>Search strings, databases and screening records</li>
+              <li>Comparison tables and themes across studies</li>
+              <li>Writing up gaps and future directions</li>
+            </ul>
+            <a class="button" href="#enquiry" data-pick="review">Ask about a review paper</a>
+          </div>
+        </div>
+      </div>
+      <div class="volume" data-cloth="website">
+        <h3><button type="button" class="spine" aria-expanded="false" aria-controls="leaf-website"><span class="spine-name">Website</span></button></h3>
+        <div class="leaf" id="leaf-website">
+          <div class="leaf-in">
+            <p>For researchers, departments and conferences, and for businesses with no link to research at all. This page is one of ours.</p>
+            <ul>
+              <li>Personal and academic portfolio sites</li>
+              <li>Lab, department and conference sites</li>
+              <li>Business and landing pages</li>
+              <li>Domain, hosting and launch</li>
+            </ul>
+            <a class="button" href="#enquiry" data-pick="website">Ask about a website</a>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- These three blocks are filled from config.js and stay hidden while their lists are empty. -->
+    <section class="cards" id="reviews" aria-labelledby="reviews-title" hidden>
+      <div class="wrap">
+        <h2 id="reviews-title">What students say</h2>
+        <ul id="card-table"></ul>
+      </div>
+    </section>
+    <section class="proof wrap" id="people" aria-labelledby="people-title" hidden>
+      <h2 id="people-title">Who you will work with</h2>
+      <ul></ul>
+    </section>
+    <section class="proof wrap" id="work" aria-labelledby="work-title" hidden>
+      <h2 id="work-title">Work you can check</h2>
+      <ul></ul>
+    </section>
+
+    <section class="contents wrap" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">How it works</h2>
+      <ol>
+        <li>
+          <h3><span>Send your topic and where you are</span><i aria-hidden="true"></i><b>You</b></h3>
+          <p>A rough topic is enough. Attach drafts or your guide’s comments in the chat if you have them.</p>
+        </li>
+        <li>
+          <h3><span>Get a plan and a price</span><i aria-hidden="true"></i><b>Us</b></h3>
+          <p>The first consultation is free. We tell you what we would do, how long it should take and what it costs. If we are not right for your subject, we say so.</p>
+        </li>
+        <li>
+          <h3><span>Work through it in parts</span><i aria-hidden="true"></i><b>Together</b></h3>
+          <p>One chapter or section at a time, so you can question it, change it and show it to your guide.</p>
+        </li>
+        <li>
+          <h3><span>Revise after comments</span><i aria-hidden="true"></i><b>Together</b></h3>
+          <p>Guides and reviewers will ask for changes. We go through each comment with you.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="declaration" aria-labelledby="declaration-title">
+      <div class="wrap">
+        <h2 id="declaration-title">You sign the declaration. We help you keep it true.</h2>
+        <p>Every thesis opens with a signed statement that the work is the candidate’s own. So the question, the data and the conclusions stay yours, and you can answer for every page in the viva.</p>
+        <p>We guide, check, teach, edit and format. We do not write a thesis for you to submit as your own, and we do not make up data or references.</p>
+        <div class="signature" aria-hidden="true"><b id="signed">Your name</b><i></i><span>Signature of the candidate</span></div>
+      </div>
+    </section>
+
+    <section class="questions wrap" id="questions" aria-labelledby="questions-title">
+      <h2 id="questions-title">Questions people ask first</h2>
   <dl>
     <div>
       <dt>I am halfway through. Is it too late?</dt>
@@ -300,22 +303,69 @@
       <dd>Yes. The office is in Jia Sarai, near IIT Delhi, and is open Monday to Saturday, 10 am to 6 pm. Message first so the right person is there.</dd>
     </div>
   </dl>
-</section>
+    </section>
+  </div>
 
-<footer class="back-cover">
+  <section class="enquiry" id="enquiry" aria-labelledby="enquiry-title">
+    <div class="wrap enquiry-grid">
+      <div class="stand" id="stand" aria-hidden="true"><img class="poster" src="assets/volume/closed-phd.webp" width="900" height="1080" alt="" loading="lazy"></div>
+      <form id="form" novalidate aria-labelledby="enquiry-title">
+        <h2 id="enquiry-title">Put your name on the cover.</h2>
+        <p class="enquiry-sub">Tell us where you are and we reply with a plan and a price. The first consultation is free.</p>
+        <fieldset class="cloths">
+          <legend>I need help with a</legend>
+          <label data-cloth="phd"><input type="radio" name="work" value="phd" checked><span>PhD thesis</span></label>
+          <label data-cloth="masters"><input type="radio" name="work" value="masters"><span>Master’s thesis</span></label>
+          <label data-cloth="research"><input type="radio" name="work" value="research"><span>Research paper</span></label>
+          <label data-cloth="review"><input type="radio" name="work" value="review"><span>Review paper</span></label>
+          <label data-cloth="website"><input type="radio" name="work" value="website"><span>Website</span></label>
+        </fieldset>
+        <div class="field">
+          <label for="topic" id="topic-label">Topic or working title</label>
+          <textarea id="topic" name="topic" rows="1" maxlength="300" required placeholder="e.g. Sleep and semester marks" aria-describedby="topic-error"></textarea>
+          <p class="error" id="topic-error" hidden>Add your topic, even a rough one.</p>
+        </div>
+        <div class="field-pair">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+            <p class="error" id="name-error" hidden>Add your name so we know who is writing.</p>
+          </div>
+          <div class="field">
+            <label for="org" id="org-label">University (optional)</label>
+            <input id="org" name="org" type="text" autocomplete="organization" maxlength="150">
+          </div>
+        </div>
+        <div class="field">
+          <label for="need">What you need, and by when (optional)</label>
+          <textarea id="need" name="need" rows="1" maxlength="1000" placeholder="e.g. Chapter 4 statistics, by March"></textarea>
+        </div>
+        <div class="send">
+          <button type="submit" class="button button-foil" data-channel="whatsapp">Send on WhatsApp</button>
+          <button type="submit" class="button button-line" data-channel="email">Send by email</button>
+        </div>
+        <p class="hint">This opens WhatsApp or your email app with the message written for you. Nothing reaches us until you press send there.</p>
+        <div class="result" id="result" role="status"></div>
+        <noscript><p class="error">This form needs JavaScript. Please turn it on in your browser and reload the page.</p></noscript>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="back-cover" id="footer">
   <div class="wrap">
     <p class="motto" lang="sa">योगः कर्मसु कौशलम्</p>
     <p class="motto-meaning">“Yoga is skill in action.” Bhagavad Gita 2.50, and the motto on our seal.</p>
-    <div class="closing">
-      <a class="button button-foil" href="#enquiry">Fill in the title page</a>
-      <ul class="contacts"></ul>
-    </div>
     <div class="imprint">
       <address>
         Institute for Applied Research and Training<br>
-        21, Lower Ground Floor, Lalitaksh Chowk, Jia Sarai, Hauz Khas, New Delhi 110016
+        21, Lower Ground Floor, Lalitaksh Chowk,<br>
+        Jia Sarai, Hauz Khas, New Delhi 110016
       </address>
-      <p>Monday to Saturday, 10 am to 6 pm</p>
+      <div>
+        <p>Monday to Saturday, 10 am to 6 pm</p>
+        <ul class="contacts"></ul>
+      </div>
       <ul>
         <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Lalitaksh+Chowk+Jia+Sarai+Hauz+Khas+New+Delhi+110016">Find us on Google Maps</a></li>
         <li><a href="https://www.instagram.com/edu.iart">Instagram</a></li>
@@ -325,9 +375,8 @@
   </div>
 </footer>
 
-<a class="button float-contact" id="float-contact" href="#enquiry" hidden>Contact us</a>
-
 <script src="config.js"></script>
-<script src="main.js"></script>
+<!-- If the script cannot load, the page falls back to pictures and plain lists. -->
+<script src="assets/app.js" onerror="document.documentElement.className = 'no-js'"></script>
 </body>
 </html>
