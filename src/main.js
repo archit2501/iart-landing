@@ -19,15 +19,41 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const wide = matchMedia("(min-width: 60.01rem)");
 /* text beside the volume, also on a phone held sideways */
-const beside = matchMedia("(min-width: 60.01rem), (min-aspect-ratio: 23/20)");
-/* too little height to hold the marked-up page still while it is read */
-const short = matchMedia("(max-width: 60rem) and (max-height: 40rem)");
+const beside = matchMedia("(min-width: 60.01rem), (min-width: 30rem) and (min-aspect-ratio: 23/20)");
 const clamp = gsap.utils.clamp(0, 1);
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const glide = gsap.parseEase("power2.inOut");
 const mix = (a, b, t) => a + (b - a) * t;
 
 const el = { canvas: $("#volume"), veil: $(".veil"), bar: $("#bar"), hero: $(".hero"), story: $(".story"), storyText: $(".story-text"), inside: $("#inside"), enquiry: $("#enquiry"), stand: $("#stand"), heroStand: $(".hero .stand"), h1: $("#headline"), motto: $(".motto"), row: $("#row") };
+
+/* ---- The screen ----
+   A phone changes height all the time: the address bar slides away, and in some apps the keyboard squeezes the page.
+   The layout is built on one measure of the screen that only changes when the phone is turned or the window is resized. */
+const screen = { small: 0, tall: 0, width: 0 };
+const probe = document.createElement("div");
+probe.style.cssText = "position:absolute;top:0;width:0;visibility:hidden;pointer-events:none"; probe.setAttribute("aria-hidden", "true");
+document.body.append(probe);
+const units = CSS.supports("height", "1svh"), typing = () => document.activeElement?.matches("input, textarea");
+function readScreen() {
+  const size = (value) => { probe.style.height = value; return probe.offsetHeight; };
+  const width = window.innerWidth, turned = width !== screen.width;
+  const small = units ? size("100svh") : window.innerHeight, tall = units ? size("100lvh") : Math.max(size("100vh"), small);
+  probe.style.height = "0";
+  if (!turned && ((small === screen.small && tall === screen.tall) || (!fine && (!units || (typing() && small < screen.small))))) return false;
+  Object.assign(screen, { small, tall, width });
+  if (!fine) { html.style.setProperty("--screen", small + "px"); html.style.setProperty("--tall", tall + "px"); }
+  html.classList.toggle("is-low", width <= 640 && small <= 800); html.classList.toggle("is-tiny", width <= 640 && small <= 600);
+  fitMarking();
+  return true;
+}
+/* hold the marked-up page still only if all of it fits */
+function fitMarking() {
+  html.classList.remove("is-loose");
+  const stage = $(".marking-stage"), pad = getComputedStyle(stage);
+  html.classList.toggle("is-loose", $(".marking-grid").offsetHeight + parseFloat(pad.paddingTop) + parseFloat(pad.paddingBottom) > stage.clientHeight + 1);
+}
+if (!still) readScreen(); else Object.assign(screen, { small: window.innerHeight, tall: window.innerHeight });
 
 /* ---- Scrolling ---- */
 let lenis = null;
@@ -59,14 +85,15 @@ document.addEventListener("click", (event) => {
 });
 $("#starter").addEventListener("submit", (event) => {
   event.preventDefault();
-  goTo(el.enquiry, { focus: $("#topic").value.trim() ? $("#name") : $("#topic") });
+  /* on a phone, moving to a field would bring the keyboard up while the page is still travelling */
+  goTo(el.enquiry, { focus: !fine ? el.enquiry : $("#topic").value.trim() ? $("#name") : $("#topic") });
 });
 
 /* ---- Top bar ---- */
 const menuButton = $(".menu-button");
-function closeMenu() { el.bar.classList.remove("is-open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.firstElementChild.textContent = "Menu"; }
+function closeMenu() { html.classList.remove("menu-open"); el.bar.classList.remove("is-open"); menuButton.setAttribute("aria-expanded", "false"); menuButton.firstElementChild.textContent = "Menu"; }
 menuButton.addEventListener("click", () => {
-  const open = el.bar.classList.toggle("is-open");
+  const open = el.bar.classList.toggle("is-open"); html.classList.toggle("menu-open", open);
   menuButton.setAttribute("aria-expanded", String(open)); menuButton.firstElementChild.textContent = open ? "Close" : "Menu";
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && el.bar.classList.contains("is-open")) { closeMenu(); menuButton.focus(); } });
@@ -93,21 +120,36 @@ function anchored(rect, tilt) {
   return { x: ((rect.left + rect.width / 2) / vw - 0.5) * 2, y: (0.5 - (rect.top + rect.height / 2) / vh) * 2, h, ...tilt, open: 0, turn: 0 };
 }
 const HERO = { rx: 0.07, ry: 0.5, rz: -0.045 }, DESK = { rx: 0.05, ry: 0.3, rz: -0.02 };
-let heroRest = null;
+const storyStage = $(".story-stage"), room = { top: 0, height: 1 };
+let heroRest = null, heroEnd = 1;
 function measure() {
-  vw = el.canvas.clientWidth; vh = el.canvas.clientHeight;
-  const r = el.heroStand.getBoundingClientRect();
-  heroRest = { left: r.left, top: r.top + window.scrollY, width: r.width, height: r.height };
+  vw = el.canvas.clientWidth; vh = el.canvas.clientHeight; place();
   volume?.resize(vw, vh);
 }
+/* where the page leaves space for the volume */
+function place() {
+  const r = el.heroStand.getBoundingClientRect();
+  heroRest = { left: r.left, top: r.top + window.scrollY, width: r.width, height: r.height };
+  /* on a phone the open book gets the space between the bar and the words */
+  room.top = el.bar.offsetHeight + 4;
+  room.height = Math.max(90, el.storyText.getBoundingClientRect().top - storyStage.getBoundingClientRect().top - 14 - room.top);
+  heroEnd = el.story.getBoundingClientRect().top + window.scrollY;
+}
 
-/* Where the volume is at scroll position t, in viewport heights from the top of the page. */
+/* Scroll position in screens: 1 when the story reaches the top. Counted in the same screens as the layout, so the address bar cannot move it. */
+const clock = (y) => (y < heroEnd ? y / heroEnd : 1 + (y - heroEnd) / screen.small);
+
+/* Where the volume is at scroll position t. */
 const FLIP0 = 1.42, STEP = 0.84, TURN = 0.6;
 function storyPose(t) {
   const from = anchored(heroRest, HERO), big = beside.matches;
-  const spreadH = big ? Math.min(0.64, (0.6 * vw * 0.67) / vh) : Math.min(0.46, (vw * 1.36) / vh);
-  const open = { x: big ? 0.3 : 0, y: big ? 0 : 0.3, h: spreadH, rx: -0.3, ry: -0.13, rz: 0.012, open: 1 };
-  if (!big) { const k = volume.focus(volume.W * 0.36, 0, spreadH); open.x = k.x; open.rx = -0.22; open.ry = -0.06; }
+  const side = big && !wide.matches, bar = room.top / vh;
+  const spreadH = side ? Math.min(0.64, ((vw < 641 ? 0.38 : 0.56) * vw * 0.67) / vh, (0.94 - bar) / 1.08) : big ? Math.min(0.64, (0.6 * vw * 0.67) / vh) : Math.min(0.46, (vw * 1.36) / vh, room.height / (vh * 1.05));
+  const open = { x: side && vw < 641 ? 0.42 : big ? 0.3 : 0, y: side ? -bar : big ? 0 : 1 - (2 * room.top + room.height) / vh, h: spreadH, rx: -0.3, ry: -0.13, rz: 0.012, open: 1 };
+  if (!big) {
+    /* the whole spread if it fits across the phone, otherwise the right-hand page */
+    const aside = Math.max(0, Math.min(volume.W * 0.36, volume.W - (0.48 * vw * volume.H) / (spreadH * vh)));
+    open.x = volume.focus(aside, 0, spreadH).x; open.rx = -0.22; open.ry = -0.06; }
   const diveH = big ? 2.5 : 1.6, at = volume.focus(volume.W * 0.53, 0.86, diveH);
   const dive = { ...at, h: diveH, rx: 0, ry: 0, rz: 0, open: 1 };
   const a = glide(clamp((t - 0.08) / 1.05)), b = glide(clamp((t - 4.72) / 0.85));
@@ -131,10 +173,10 @@ function frame(time, delta) {
   dressBar(inside, enquiry);
   if (!volume) return;
   const mode = enquiry.top < vh ? "enquiry" : "story";
-  scene.target = window.scrollY / window.innerHeight;
+  scene.target = clock(window.scrollY);
   scene.t = lenis || still ? scene.target : mix(scene.t, scene.target, 1 - Math.exp(-dt * 12));
   if (mode !== scene.mode) { scene.mode = mode; scene.t = scene.target; }
-  const t = scene.t, covered = inside.top <= 0 && inside.bottom >= window.innerHeight;
+  const t = scene.t, covered = inside.top <= 0 && inside.bottom >= Math.max(vh, window.innerHeight);
   let p, veil = 0, visible = !covered;
   if (mode === "enquiry") {
     const r = el.stand.getBoundingClientRect(); p = anchored(r, DESK); if (still) volume.setShadow(1); visible = visible && r.bottom > -vh * 0.2;
@@ -203,7 +245,7 @@ function rebindVolume(work) {
 /* ---- Headline ---- */
 let split = null;
 function setHeadline(text, delay = 0) {
-  split?.revert(); el.h1.textContent = text;
+  split?.revert(); el.h1.textContent = text; place();
   if (still) return;
   split = SplitText.create(el.h1, { type: "lines,words", mask: "lines", aria: "none", linesClass: "h1-line" });
   gsap.from(split.words, { yPercent: 115, rotation: 4, duration: 1.15, ease: "expo.out", stagger: 0.035, delay, onComplete() { split?.revert(); split = null; } });
@@ -262,7 +304,7 @@ function redPen() {
     step = next;
   }
   const marks = [0.04, 0.21, 0.38, 0.55, 0.76];
-  const trigger = ScrollTrigger.create({ trigger: stage, start: () => (short.matches ? "top 55%" : "top top"), end: () => (short.matches ? "bottom 75%" : "bottom bottom"), onUpdate: (s) => { const n = marks.filter((m) => s.progress >= m).length; if (n !== step) show(n); }, onRefresh: () => { draw(); show(step, true); } });
+  const trigger = ScrollTrigger.create({ trigger: stage, start: () => (html.classList.contains("is-loose") ? "top 55%" : "top top"), end: () => (html.classList.contains("is-loose") ? "bottom 75%" : "bottom bottom"), onUpdate: (s) => { const n = marks.filter((m) => s.progress >= m).length; if (n !== step) show(n); }, onRefresh: () => { draw(); show(step, true); } });
   draw(); show(0, true);
   buttons.forEach((b) => b.addEventListener("click", () => {
     const p = b.dataset.version === "revised" ? 0.86 : 0.68, y = mix(trigger.start, trigger.end, p);
@@ -341,7 +383,7 @@ fonts(['400 40px "Rozha"', '500 20px "Anek"']).then(() => {
     gsap.from(".hero-sub, .starter > *", { opacity: 0, y: 22, duration: 1, ease: "power3.out", stagger: 0.08, delay: 0.45, clearProps: "transform,opacity" });
   }
 });
-document.fonts.ready.then(() => { if (!still) { redPen(); choreography(); } ScrollTrigger.refresh(); });
+document.fonts.ready.then(() => { if (!still) { fitMarking(); redPen(); choreography(); } measure(); ScrollTrigger.refresh(); });
 
 async function raise() {
   const seal = new Image(); seal.src = "assets/seal.svg";
@@ -368,5 +410,12 @@ raise().catch((error) => { console.warn("The 3D volume could not start, showing 
 });
 
 let width = window.innerWidth;
-new ResizeObserver(() => { measure(); sizeLeaf(); if (window.innerWidth !== width) { width = window.innerWidth; closeMenu(); } }).observe(el.canvas);
-window.addEventListener("load", () => { measure(); ScrollTrigger.refresh(); });
+function resized() {
+  const changed = !still && readScreen();
+  measure(); sizeLeaf();
+  if (window.innerWidth !== width) { width = window.innerWidth; closeMenu(); }
+  if (changed && !fine) ScrollTrigger.refresh();
+}
+window.addEventListener("resize", resized);
+new ResizeObserver(() => { measure(); sizeLeaf(); }).observe(el.canvas);
+window.addEventListener("load", () => { if (!still) fitMarking(); measure(); ScrollTrigger.refresh(); });
